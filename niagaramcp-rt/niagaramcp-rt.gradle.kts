@@ -21,12 +21,16 @@ moduleManifest {
   moduleName.set("niagaramcp")
   runtimeProfile.set(rt)
   vendor.set("niagaramcp")
+  // Fork version: upstream version + a fourth number. Keep in step with
+  // GetServerInfoTool.NIAGARAMCP_VERSION.
+  vendorVersion.set("0.5.3.1")
 }
 
 dependencies {
   nre(":nre")
   api(":baja")
   api(":control-rt")
+  api(":schedule-rt")
   api(":web-rt")
   api(":history-rt")
   api(":alarm-rt")

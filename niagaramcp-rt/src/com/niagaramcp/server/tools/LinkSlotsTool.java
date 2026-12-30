@@ -216,7 +216,10 @@ public final class LinkSlotsTool implements Tool {
     final String fLinkName = linkName;
     UserContextGateway.run(user, op, args, sessionId, cx -> {
       BLink link = (fConverter != null)
-          ? new BConversionLink(fSource, fSourceSlot, fSinkSlot, fConverter)
+          // The (BComponent, Slot, Slot) constructor makes a direct link with no
+          // sourceOrd, which is lost on restart. Store the handle ord, as makeLink does.
+          ? new BConversionLink(fSource.getHandleOrd(), fSourceSlot.getName(),
+                                fSinkSlot.getName(), false, fConverter)
           : fSink.makeLink(fSource, fSourceSlot, fSinkSlot, cx);
       fSink.add(fLinkName, link, cx);
       return null;

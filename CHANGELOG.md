@@ -11,6 +11,29 @@ _Nothing yet._
 
 ---
 
+## [0.5.3.1] — 2026-12-29
+
+First numbered build of the `b0naf1de/niagaramcp` fork. Fork builds add a fourth
+number to the upstream version they are based on.
+
+### Added
+
+- `addScheduleEvent` — add a weekly or one-day special event to a
+  `BooleanSchedule`. `tools/list` 46 → **47**.
+
+### Fixed
+
+- `getActiveAlarms`, `getAlarmHistory` — failed with `AlarmStore$OpenCursor
+  cannot be cast to BITable` on the file alarm database. Same fix as
+  AddisonTech/Niagara_MCP `4951f32`.
+- `linkSlots` with `converterType` — the link had no `sourceOrd`, so it was not
+  drawn in Workbench and would not survive a restart.
+- Knowledge document is stored as station config, not an OS file (PR #2).
+- `setSlot` accepts every `BSimple` slot type (PR #3).
+- `tokenSalt` persists across restarts (PR #4).
+
+---
+
 ## [0.5.3] — 2026-05-11
 
 The **user-Context write** milestone. Combines four increments that landed

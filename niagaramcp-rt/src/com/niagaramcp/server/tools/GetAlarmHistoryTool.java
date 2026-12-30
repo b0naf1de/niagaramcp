@@ -7,9 +7,8 @@ package com.niagaramcp.server.tools;
 import javax.baja.alarm.AlarmDbConnection;
 import javax.baja.alarm.BAlarmRecord;
 import javax.baja.alarm.BAlarmService;
-import javax.baja.collection.BITable;
-import javax.baja.collection.TableCursor;
 import javax.baja.sys.BAbsTime;
+import javax.baja.sys.Cursor;
 import javax.baja.sys.Sys;
 import com.niagaramcp.json.JSONArray;
 import com.niagaramcp.json.JSONObject;
@@ -40,7 +39,6 @@ public final class GetAlarmHistoryTool implements Tool {
   }
 
   @Override
-  @SuppressWarnings("unchecked")
   public String call(JSONObject args) throws Exception {
     BAbsTime from = parseTime(args.getString("from"));
     BAbsTime to   = args.has("to") ? parseTime(args.getString("to")) : BAbsTime.now();
@@ -57,9 +55,8 @@ public final class GetAlarmHistoryTool implements Tool {
     int rows = 0;
     boolean truncatedByLimit = false, truncatedByTimeout = false;
     long startMs = System.currentTimeMillis();
-    try {
-      BITable<BAlarmRecord> tbl = (BITable<BAlarmRecord>) conn.timeQuery(from, to);
-      TableCursor<BAlarmRecord> cur = tbl.cursor();
+    // The file alarm db's cursor is not a BITable, so iterate it directly.
+    try (Cursor<BAlarmRecord> cur = conn.timeQuery(from, to)) {
       while (cur.next()) {
         if (System.currentTimeMillis() - startMs >= ITERATION_TIMEOUT_MS) {
           truncatedByTimeout = true; break;

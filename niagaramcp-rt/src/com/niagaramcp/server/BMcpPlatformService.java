@@ -50,6 +50,7 @@ import com.niagaramcp.server.tools.BqlQueryTool;
 import com.niagaramcp.server.tools.BulkCreateEquipmentTool;
 import com.niagaramcp.server.tools.CheckKnowledgeIntegrityTool;
 import com.niagaramcp.server.tools.CreateComponentTool;
+import com.niagaramcp.server.tools.AddScheduleEventTool;
 import com.niagaramcp.server.tools.CreateEquipmentTool;
 import com.niagaramcp.server.tools.AddExtensionTool;
 import com.niagaramcp.server.tools.CommitStationTool;
@@ -394,6 +395,7 @@ public final class BMcpPlatformService extends BComponent implements BIService {
     r.register((Tool) new GetFeatureDumpTool());
     // v0.5: first user-Context write tool (reference for the M1 set)
     r.register((Tool) new CreateComponentTool());
+    r.register((Tool) new AddScheduleEventTool());
     // v0.5: test-only helper for smoke step 25 (gated by enableTestSetup)
     r.register((Tool) new SetupTestUserTool());
     // v0.5.1: M1 write-tools tail
