@@ -11,6 +11,15 @@ _Nothing yet._
 
 ---
 
+## [0.5.3.2] — 2026-12-29
+
+### Fixed
+
+- `linkSlots` with `converterType` — 0.5.3.1 stored the source but created the
+  link disabled, so no value flowed.
+
+---
+
 ## [0.5.3.1] — 2026-12-29
 
 First numbered build of the `b0naf1de/niagaramcp` fork. Fork builds add a fourth

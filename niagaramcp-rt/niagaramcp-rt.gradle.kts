@@ -23,7 +23,7 @@ moduleManifest {
   vendor.set("niagaramcp")
   // Fork version: upstream version + a fourth number. Keep in step with
   // GetServerInfoTool.NIAGARAMCP_VERSION.
-  vendorVersion.set("0.5.3.1")
+  vendorVersion.set("0.5.3.2")
 }
 
 dependencies {
